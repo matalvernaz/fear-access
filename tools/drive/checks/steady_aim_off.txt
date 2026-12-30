@@ -21,10 +21,8 @@ goto 1250 -1300
 keys pagedown
 keys home
 sleep:1
-mark
 keys rshift
 sleep:1
-moved:0.5
 # Whether or not that shot broke its board, aim and fire until a board breaks; from here, 3.4 metres, a shot aimed
 # by the face key has not missed yet. An until step's pattern can hold no colon, so a dot stands for it.
 until:6:say. Broken\. Next:keys home;keys rshift
@@ -42,6 +40,11 @@ expect:say: Tips, On
 expect:settings: saved: wall sounds 45, movement sounds 95, aim sound 50, steady aim off, tips on
 expect:recoil: steady aim is off, so shots kick the view as the game has it
 expect:shot: ammo 18 to 17; .*steady aim is off
+# How far a shot kicks the view is the game's own dice: with the pistol anything from 2.1 degrees up to 0.7 down, and
+# up to 0.46 to a side, so a single one can leave it almost where it was. At least two are fired here, each right after
+# the face key has put the view on the thing's middle, and one of them must have moved it by a tenth of a degree. With
+# steady aim on, a shot moves it by a thousandth of the game's kick.
+expect:shot: ammo \d+ to \d+; .* is (0\.[1-9]\d|[1-9]\d*\.\d\d) degrees \(\d+ cm\) off that line; .*steady aim is off
 expect:aim sound: ended after [\d.]+ s \((the thing broke|the thing is no longer the one picked)\): the tone [1-9]\d* times, beeps 0 rising, 0 falling, 0 flat
 expect:say: Broken\. Next: loose board
 expect:turn: the player moved on from the aim, so the view is levelled from [-\d.]+ degrees down
