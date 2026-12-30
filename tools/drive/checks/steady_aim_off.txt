@@ -1,0 +1,47 @@
+# Steady aim switched off on the Accessibility page of the game's Options, at 60 frames a second, and then play
+# from the quick save: the page is made with its five settings and reads its rows, the choice is saved as the page
+# is left, the game's own kick is back (a shot moves the view), the aim sound still ends with no beep as a board
+# breaks, and the view is still levelled when the player walks on after firing.
+start --hidden --fps 60 --limit 420
+wait "screen opened: CScreenMain" --timeout 90 --from-start
+sleep:1
+menu --stay Options Accessibility "Steady aim"
+keys right
+keys down
+keys up up up up
+keys esc
+keys esc
+menu --stay "Single player" "Load game" "Quick save"
+keys enter
+wait "play: the HUD update runs|play started" --timeout 60
+sleep:2
+# goto walks in a straight line, so the way to the boards goes by the corner first.
+goto 1274 -1739
+goto 1250 -1300
+keys pagedown
+keys home
+sleep:1
+mark
+keys rshift
+sleep:1
+moved:0.5
+# Whether or not that shot broke its board, aim and fire until a board breaks; from here, 3.4 metres, a shot aimed
+# by the face key has not missed yet. An until step's pattern can hold no colon, so a dot stands for it.
+until:6:say. Broken\. Next:keys home;keys rshift
+sleep:0.3
+keys w@400
+sleep:1
+where
+log:recoil:|settings:|options:|aim sound: (started|ended)|shot:|say: (Steady|Broken)|turn: the|tip:
+expect:options: made the Accessibility page \(screen 39\) with 5 of 5 settings
+expect:say: Wall sounds, 45 percent
+expect:say: Aim sound, 50 percent
+expect:say: Steady aim, On
+expect:say: Steady aim, Off
+expect:say: Tips, On
+expect:settings: saved: wall sounds 45, movement sounds 95, aim sound 50, steady aim off, tips on
+expect:recoil: steady aim is off, so shots kick the view as the game has it
+expect:shot: ammo 18 to 17; .*steady aim is off
+expect:aim sound: ended after [\d.]+ s \((the thing broke|the thing is no longer the one picked)\): the tone [1-9]\d* times, beeps 0 rising, 0 falling, 0 flat
+expect:say: Broken\. Next: loose board
+expect:turn: the player moved on from the aim, so the view is levelled from [-\d.]+ degrees down

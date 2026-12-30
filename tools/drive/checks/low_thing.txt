@@ -1,0 +1,63 @@
+# From the quick save: the sound check on the first press of the distances key; a low thing in the way gets the
+# thump and "Something low." (with its tip the second time), a wall gets the thump and no words; the opening and
+# closing cues as the sides change; and the help's Sounds section asks for each cue when Enter is pressed on it.
+boot --hidden --limit 400
+sleep:1
+# The first press of the distances key runs the sound check, about five seconds.
+keys k
+sleep:6
+keys k
+face 112.5 0
+keys w@1500
+sleep:1.5
+where
+keys w@1000
+sleep:1.5
+face 0 0
+keys w@1500
+sleep:1.5
+where
+keys c
+sleep:0.7
+keys k
+sleep:0.5
+keys c
+sleep:0.7
+keys pagedown
+keys --delay 0 home left@200
+sleep:1
+where
+keys w@500
+sleep:1
+where
+keys f1
+keys right
+keys enter
+sleep:2.5
+keys down enter
+sleep:1.5
+keys down enter
+keys down enter
+keys down enter
+keys down enter
+sleep:1.5
+keys down enter
+sleep:2.5
+keys esc
+sleep:1
+log:say: (Sound|Right|ahead)|walls: blocked|Something low|tip:|help: (opened|closed)
+expect:say: Sound check\. Left\.
+expect:say: Right\.
+expect:walls: blocked by something solid \(object [0-9A-F]+\), \d+ cm ahead and \d+ cm over the floor, which the middle, chest and head rays miss: something low
+count:2:say \(queued\): Something low\.
+expect:tip: something_low
+expect:walls: blocked by wall \(object [0-9A-F]+\), \d+ cm ahead, 0 cm over the middle
+expect:audio: unheard: FEARAccess\\Sounds\\opening\.wav, volume \d+, \d+ degrees to the right
+expect:audio: unheard: FEARAccess\\Sounds\\closing\.wav, volume \d+, \d+ degrees to the left
+expect:help: opened \(the help paused the game\)
+expect:say: Sounds\. A soft hiss on one side
+count:3:audio: unheard: FEARAccess\\Sounds\\aim_on\.wav, volume 30
+count:2:audio: unheard: FEARAccess\\Sounds\\aim_down\.wav, volume 45
+count:2:audio: unheard: FEARAccess\\Sounds\\aim_level\.wav, volume 45
+count:2:audio: unheard: FEARAccess\\Sounds\\aim_up\.wav, volume 45
+expect:help: closed

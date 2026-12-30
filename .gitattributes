@@ -1,0 +1,5 @@
+# Every text file has the same line ends on every computer, so a build from any clone is made from the same bytes. Windows batch files need CRLF to run reliably.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.wav binary

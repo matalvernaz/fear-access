@@ -1,0 +1,14 @@
+# The maintainer's own notes and settings, a private repository of its own.
+private/
+# Build output and fetched third-party code.
+build/
+dist/
+third_party/
+*.asi
+*.exe
+*.dll
+*.lib
+*.o
+*.obj
+__pycache__/
+*.pyc

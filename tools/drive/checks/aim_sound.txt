@@ -1,0 +1,61 @@
+# The aim sound with steady aim on, from the quick save at 60 frames a second, eight metres from the loose boards:
+# the tone while the view is on the picked board; beeps when it is turned off it, flat from the right when the board
+# is level and to the right, falling when it is lower; the sound going on while the view is steered, well past the
+# eight seconds it would otherwise last; the tone at once when back on; no beep as the board breaks; the shots not
+# moving the view; a shot near the next board starting the sound with rising beeps; and a turn to that board ending
+# them for the tone.
+boot --hidden --fps 60 --limit 420
+sleep:1
+goto 1274 -1739
+keys pagedown
+keys home
+sleep:1
+mark
+off:-6,0
+sleep:1.5
+off:-6,-4
+sleep:3
+off:-3,-2
+sleep:3
+off:-1.5,-1
+sleep:3
+off:0,0
+sleep:2
+# Fire until the low board breaks: from eight metres the pistol's own scatter can miss a board 20 cm tall (about
+# one shot in four by the game's numbers). An until step's pattern can hold no colon, so a dot stands for each.
+until:8:say. Broken\. Next. loose board, breakable, chest high:keys rshift
+sleep:1.5
+still:0.3
+# The chest-high board is picked now and the view is still where the low one was: a shot here starts the sound.
+keys rshift
+sleep:1.5
+keys home
+sleep:1
+until:8:say. Broken\. Next. loose board, breakable, head high:keys rshift
+sleep:1
+where
+goto 1245 -1100
+keys pagedown
+keys home
+sleep:1
+keys enter
+sleep:1.5
+keys home
+sleep:1
+keys enter
+sleep:1.5
+where
+log:aim sound:|shot:|say: (loose|Broken)|tip: aim|recoil:
+expect:recoil: steady aim is on
+expect:aim sound: started on loose board \(object [0-9A-F]+\): a turn ended on it
+expect:aim sound: the view is on it: 0\.0\d degrees from its middle
+expect:tip: aim_on
+expect:aim sound: the view is off it: [\d.]+ degrees from its middle, which is [\d.]+ to the right
+expect:tip: aim_off
+expect:aim sound: ended after [12]\d\.\d s \((the thing broke|the thing is no longer the one picked)\): the tone [1-9]\d* times, beeps 0 rising, [1-9]\d* falling, [1-9]\d* flat
+expect:shot: .*steady aim is on
+expect:aim sound: started on loose board \(object [0-9A-F]+\): a shot with the view near the picked thing
+expect:aim sound: ended after [\d.]+ s \(a new turn starts\): the tone 0 times, beeps [1-9]\d* rising, 0 falling, 0 flat
+expect:aim sound: ended after [\d.]+ s \((the thing broke|the thing is no longer the one picked)\): the tone [1-9]\d* times, beeps 0 rising, 0 falling, 0 flat
+count:2:say: Broken\. Next: loose board
+expect:say: loose board, breakable, head high, 2 metres, ahead, clear shot

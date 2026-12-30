@@ -1,0 +1,70 @@
+# The game's own Controls screen and the mod's rows in it: every row of the four lists is read with its key; a
+# second key is added to "Distances around you" (J beside K), "Health, armour and ammo" gets N, and "Mission status"
+# is cleared with Delete, each read at once; with nothing held, no binding reads as pressed after each change. Then
+# in play: J and K both give the distances, N the status, the old fixed key (apostrophe) nothing, M no longer opens
+# the mission screen, and the help names the new keys and says "unassigned" where there is none.
+# On this screen Escape inside the Inventory list leaves the whole screen (the game's own quirk), and on a second
+# visit the selection starts inside the Movement list: hence the steps round "Configure controls" below.
+start --hidden --limit 500
+wait "screen opened: CScreenMain" --timeout 90 --from-start
+menu Options Controls "Configure controls"
+menu Movement
+keys --delay 200 down down down down down down down down down down down down down down down down
+keys esc
+menu Interaction
+keys --delay 200 down down down down down down down down down down down down down down down down
+keys esc
+menu Inventory
+keys --delay 200 down down down down down down down down down down down down down down down down
+keys esc
+menu "Configure controls"
+keys esc
+menu Status
+menu --stay "Distances around you"
+keys enter
+keys j
+keys down up
+menu --stay "Health, armour"
+keys enter
+keys n
+keys up down
+menu --stay "Mission status"
+keys delete
+keys down up
+keys esc
+keys esc
+keys esc
+keys esc
+menu --stay "Single player" "Load game" "Quick save"
+keys enter
+wait "play: the HUD update runs|play started" --timeout 60
+sleep:2
+# The first press of a distances key runs the sound check, about five seconds.
+keys j
+sleep:6
+keys k
+keys n
+keys quote
+keys m
+sleep:1
+keys f1
+keys down down down down down down
+keys right
+keys right
+keys down down down down down down down down
+keys esc
+log:controls:|hidden: with the test|say: (Distances|Health|Mission|K or|N says)|Mission status
+expect:say: Forward,  , W
+expect:say: Fire,  , Right Shift
+expect:say: Distances around you,  , K$
+expect:say: Distances around you,  , K, J
+expect:say: Health, armour and ammo,  , N
+expect:say: Mission status,  , \[unassigned\]
+# Once at the first menu and once after each of the three changes.
+count:4:hidden: with the test holding nothing, 0 of the game's \d+ bindings read as pressed
+count:2:controls: AccessSurroundings pressed through the game's bindings
+count:1:controls: AccessStatus pressed through the game's bindings
+absent:menu opened: Mission status
+expect:say: K or J says how far the walls are
+expect:say: N says your health, armour and ammo\.
+expect:say: .*Mission status, unassigned

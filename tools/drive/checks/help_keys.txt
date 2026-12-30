@@ -1,0 +1,37 @@
+# The help in play, from the quick save: it pauses the game, every entry names the key the test profile has for
+# the action (K on "Distances around you", Right Shift on Fire, Enter on Melee), and Escape closes it. Before that,
+# with the test holding nothing, none of the game's bindings may read as pressed.
+boot --hidden --limit 300
+sleep:2
+keys f1
+keys down down down down down down
+keys right
+keys down down down down down down
+keys right
+keys down down down down down down down down
+keys esc
+sleep:1
+where
+log:say|help:|hidden: with the test
+expect:hidden: with the test holding nothing, 0 of the game's \d+ bindings read as pressed
+expect:help: opened \(the help paused the game\)
+expect:help: the game still updates while the help has it paused
+expect:say: Help, game paused\.
+expect:say \(queued\): Accessibility keys\. F1 opens this help .* 1 of 7\.
+expect:keys: \|Fire\| is said as "Right Shift" \(the player's binding\)
+expect:keys: \|Alt-Fire\| is said as "Enter" \(the player's binding\)
+expect:keys: \|AccessSurroundings\| is said as "K" \(the player's binding\)
+expect:keys: \|AccessFaceThing\| is said as "Home" \(its fixed key
+expect:say: Page Down and Page Up step through things near you.*Melee, Enter
+expect:say: Home turns you to face the thing you picked
+expect:say: K says how far the walls are around you
+expect:say: Apostrophe says your health, armour and ammo\. 6 of 7\.
+expect:say: Sounds\. A soft hiss on one side is a wall beside you
+expect:say: Short beeps in the tone's place.* 7 of 7\.
+expect:say: Game keys\. Forward, W\. Backward, S\. Step left, A\. Step right, D\. 1 of 9\.
+expect:say: Turn left, Left\. Turn right, Right\. Look up, Up\. Look down, Down\. Center view, End
+expect:say: Jump, Space\. Crouch, C
+expect:say: Fire, Right Shift\. Melee, Enter\. Reload, R\. Throw grenade, G\. Aim or zoom, Shift\. 5 of 9\.
+expect:help: closed
+absent:say.*\|[A-Za-z-]+\|
+absent:keys: .* can't be read

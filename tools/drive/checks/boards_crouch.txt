@@ -1,0 +1,50 @@
+# From the quick save: the face key and Fire break the low and the chest-high board from 3.4 metres, each at the
+# first try, and the aim sound ends as its board breaks with no beep after it. Then, with only the head-high board
+# left: standing, the distances key and the hum find it; crouched, the rays over the crouched head are left out, so
+# the way reads as open, and walking crouched passes under the board with no thump. Last, a face turn stopped half
+# way by the player's own turn is eased back to level.
+boot --hidden --limit 400
+goto 1274 -1739
+goto 1250 -1300
+keys pagedown
+# An until step's pattern can hold no colon, so a dot stands for each.
+until:6:say. Broken\. Next. loose board, breakable, chest high:keys home;keys rshift
+until:6:say. Broken\. Next. loose board, breakable, head high:keys home;keys rshift
+goto 1245 -1100
+face 0 0
+where
+# The first press of the distances key runs the sound check, about five seconds.
+keys k
+sleep:6
+keys k
+sleep:1
+keys c
+sleep:1
+where
+keys k
+sleep:1
+keys w@1500
+sleep:1
+where
+keys k
+sleep:1
+keys c
+sleep:1
+where
+face 180 0
+keys --delay 0 home left@200
+sleep:1
+where
+log:turn:|Broken|walls: blocked|aim sound: ended|say: ahead|say: Sound
+expect:say: loose board, breakable, low, \d+ metres, ahead, clear shot
+# As a board breaks, the sound ends for one of two reasons, whichever the mod sees first in that frame: the board
+# no longer stands ("the thing broke"), or the pick has already moved to the next board ("no longer the one picked").
+# Which one varies from run to run, at 30 frames a second as at 60. Either way no beep may come.
+count:2:aim sound: ended after [\d.]+ s \((the thing broke|the thing is no longer the one picked)\): the tone \d+ times, beeps 0 rising, 0 falling, 0 flat
+expect:say: Broken\. Next: loose board, breakable, chest high
+expect:say: Broken\. Next: loose board, breakable, head high
+expect:say: ahead loose board
+expect:say: ahead open, .*floor 0\.6 metres down
+absent:walls: blocked
+expect:turn: the player turned the view, so the turn stopped at [-\d.]+ degrees round and [-\d.]+ down, and the tilt is eased back to level from there
+expect:turn: the view is level again

@@ -1,0 +1,56 @@
+# A new game's start: the opening story sequence, skipped twice, then the car ride into the alley and the lift out
+# of the car. The player is told once that a story sequence began (with its tip, in the same moment) and once that
+# the controls are back, and only after the ride and the animation on the player's body are over. The wall sounds
+# wait for that too, and the car is never taken for a thing of the player's own.
+start --hidden --limit 300
+# Every wait in this list searches the whole log (--from-start). A wait otherwise sees only the lines written after
+# it began to look, and here some awaited lines come within a second of the step before: on a slower day
+# "You have the controls." was written a moment before its wait began, and the run stopped there. Each
+# awaited line comes once in such a run, and the checks at the end say when each may come.
+wait "screen opened: CScreenMain" --timeout 90 --from-start
+menu "Single player" "New game"
+keys enter
+wait "Press any key to continue" --timeout 90 --from-start
+keys space
+wait "Story sequence" --timeout 30 --from-start
+sleep:2
+keys esc
+menu "Skip story sequence"
+keys enter
+sleep:10
+keys esc
+menu "Skip story sequence"
+keys enter
+wait "menu opened: Mission status" --timeout 15 --from-start
+keys esc
+where
+sleep:2
+where
+sleep:2
+where
+wait "You have the controls" --timeout 40 --from-start
+where
+sleep:2
+# The first press of the distances key runs the sound check, about five seconds.
+keys k
+sleep:6
+keys w@600
+sleep:1
+where
+log:scenes:|story scene|input off|move again|carries|animation|You have the controls|The game has|taken as the player|walls: first|walls: blocked|say: ahead|Sound check|tip:
+count:1:say \(queued\): Story sequence\.
+expect:tip: story_sequence
+order:say \(queued\): Story sequence\.::tip: story_sequence
+expect:the game carries the player along \(a ride\)
+expect:the level plays an animation on the player's body
+expect:the game no longer carries the player along
+expect:the animation on the player's body is over
+count:1:say \(queued\): You have the controls\.
+absent:say.*The game has the controls
+order:the game no longer carries the player along::say \(queued\): You have the controls
+order:the animation on the player's body is over::say \(queued\): You have the controls
+order:say \(queued\): You have the controls::audio: unheard: FEARAccess\\Sounds\\(hiss|hum)\.wav, .*looping
+absent:taken as the player's own
+expect:say: Sound check\. Left\.
+expect:audio: unheard: FEARAccess\\Sounds\\blocked\.wav
+expect:walls: blocked by wall
