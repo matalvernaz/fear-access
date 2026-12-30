@@ -26,7 +26,7 @@ To take the mod out, use Windows Settings, Apps, Installed apps, F.E.A.R. Access
 
 Start the game as you always do. The menus speak from the first screen.
 
-While you play, F1 opens the help and pauses the game. It lists the mod's keys, plays each of its sounds, and lists the game's own keys. These are the mod's keys to begin with:
+While you play, F1 opens the help and pauses the game. It lists the mod's keys, plays most of its sounds, and lists the game's own keys. These are the mod's keys to begin with:
 
 - Page Down and Page Up step through the things near you, nearest first.
 - Home turns you to face the thing you picked and aims at it.

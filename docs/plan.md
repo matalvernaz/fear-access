@@ -2,15 +2,15 @@
 
 What is built, what comes next, and why in this order. The order is set by what blocks play: menus first (nothing else matters if you can't start a game), then the game's own text, then getting around, then fighting. The design rules in CLAUDE.md apply to every step.
 
-What is said to work below was either played by a person (up to build 0.0.20, December 2026) or only seen in the log of a hidden test run (docs/testing.md says what that is and what it can't show). Each says which.
+What is said to work below was shown in one of three ways, and each says which. Played: by a person, up to build 0.0.17. Scripts: run in the game itself, in front and with its sound on, by the test tools pressing real keys, up to build 0.0.20. Hidden runs: only seen in the log of a run nobody sees or hears (docs/testing.md says what that can't show).
 
 ## Built
 
 - The menus: each screen's name, the selected item, a setting's value as it changes, popups with their buttons and text boxes, the profile list, the briefing. Played.
 - The game's own text in play: tutorial hints, chapter titles, objectives, the game message list, the name of what the crosshair is on, the pickup prompt, Escape's menu and the mission screen. Played for the most part.
-- The scanner: usable things, pickups, people, ladders, and the boards and vent covers that block a way until broken, nearest first, with names from the level files; a key that turns the view to the picked thing and aims at it, up and down too. Played.
-- Walls and openings as sounds, with no key needed, through the game's own sound engine, in 3D and under the game's own volume. Played.
-- The mod's keys in the game's own Controls list, its settings on an Accessibility page in the game's Options, and an F1 help that pauses the game and names the player's own keys. The Controls rows and the page were played with; the key names in the help were seen in hidden runs.
+- The scanner: usable things, pickups, people, ladders, and the boards and vent covers that block a way until broken, nearest first, with names from the level files; a key that turns the view to the picked thing and aims at it, up and down too. Played; the aim missed a lot then, and its repair, with the words for whether a shot can land, was run by scripts.
+- Walls and openings as sounds, with no key needed, through the game's own sound engine, in 3D and under the game's own volume. Played; the looks at chest and head height, and the name of what blocks you, were run by scripts.
+- The mod's keys in the game's own Controls list, its settings on an Accessibility page in the game's Options, and an F1 help that pauses the game and names the player's own keys. The help was played; the Controls rows and the page were run by scripts; the key names in the help were seen in hidden runs.
 - The aim sound (whether the view is still on the picked thing after the turn, and which way it drifted) and steady aim as a choice. Hidden runs only.
 - Saying when the game takes the controls and gives them back: story sequences, rides, animations on the player's body. Hidden runs only.
 - A word for a low thing in the way. Hidden runs only.

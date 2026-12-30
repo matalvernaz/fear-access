@@ -26,7 +26,7 @@ If a build of the mod is already there, setup says which one it found and replac
 After setup
 
 Start the game as you always do. The menus speak from the first screen.
-While you play, F1 opens the mod's help. It lists the mod's keys and the game's keys, and plays each of the mod's sounds.
+While you play, F1 opens the mod's help. It lists the mod's keys and the game's keys, and plays most of the mod's sounds.
 The mod's keys can be changed in the game's own Options, under Controls, then Configure controls, in the Status list. The help (F1) always names the keys you have set.
 The mod's settings are in the game's Options, under Accessibility.
 
