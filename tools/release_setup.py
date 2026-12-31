@@ -56,7 +56,7 @@ DESKTOP = "fear-access-release"
 OWN_SETTINGS = os.path.join(CHECKOUT, "private", "release.json")
 GOG_KEY = "SOFTWARE\\GOG.com\\Games\\1423058413"
 # What a setup is made from. A commit that changes none of these gives the same setup again, but for the commit it names.
-CARRIED = ["src", "installer", "sounds", "build.cmd", "tools/build_stamp.py", "tools/make_installer.py", "tools/make_level_names.py", "tools/make_sounds.py", "tools/newest.py", "tools/strip_debug_info.py", "tools/world.py"]
+CARRIED = ["src", "installer", "sounds", "LICENSE", "NOTICE.md", "build.cmd", "tools/build_stamp.py", "tools/make_installer.py", "tools/make_level_names.py", "tools/make_sounds.py", "tools/newest.py", "tools/strip_debug_info.py", "tools/world.py"]
 SYMBOLS = ["fear_access.pdb", "fear_access_speech.pdb", "fear_access_wizard_helper.pdb"]
 RELEASED = [newest.SETUP, newest.SETUP_TEXT, newest.DESCRIPTION, newest.SIGNATURE]
 

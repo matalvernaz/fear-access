@@ -29,6 +29,7 @@ This repository is public, and every push to it is public at once. Nothing about
 
 - Never claim something works in the game from offline checks. Say what was checked and how. "Seen in a hidden run's log" is not "works", and only somebody's ears prove a sound.
 - PLUGIN_VERSION in src/plugin/plugin.c says in plain words whether that build has been played. The setup shows those words to whoever installs it, so keep them true. Every commit is a build that can be released.
+- The mod is under the AGPL, version 3 or later, with the added permission in NOTICE.md, and so is every change to it. Take in somebody else's code or sounds only if their licence allows that, and say whose they are. The game's own SDK is a map to read, never code to copy.
 - Never replace normal traversal with teleporting and call it a fix.
 - Game memory is read defensively: a bad pointer must cost a log line, never a crash.
 - Never name other accessibility mods, their projects or their authors anywhere here. Keep the ideas and say "other access mods". Audio games aren't mods and may be named.

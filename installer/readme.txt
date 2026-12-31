@@ -39,6 +39,7 @@ To take the mod out again, open Windows Settings, then Apps, then Installed apps
 Whose work it is
 
 F.E.A.R. Access is at https://github.com/matalvernaz/fear-access. It is a fan's work: the makers of F.E.A.R. and GOG have no part in it.
+It is free software under the GNU Affero General Public License, version 3 or later, with an added permission for use with F.E.A.R. You may use it, change it and share it. Its source code is at the address above. It comes with no warranty.
 It speaks through Prism, which is under the Mozilla Public License 2.0 and lives at https://github.com/ethindp/prism.
 Four of its sounds are made from public domain recordings by qubodup, Rob_Marion, GiocoSound and Tissman on freesound.org.
 The licences are in full in fear_access_licences.txt, beside this text in the game's scripts folder.

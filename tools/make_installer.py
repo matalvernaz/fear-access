@@ -29,21 +29,27 @@ TABLES = "fear_access_levels"
 
 
 def licences(checkout):
-	# The licences of what the setup carries that isn't the mod's own: Prism, with the pieces of other projects inside it, and the recorded sounds.
+	# The licences of all that the setup carries: the mod's own, Prism's with those of the pieces of other projects inside it, and where the recorded sounds come from.
 	prism = os.path.join(checkout, "third_party", "prism")
 	notice = os.path.join(prism, "NOTICE")
 	if not os.path.isfile(notice):
 		raise SystemExit(f"Prism's notice isn't at {notice}, and the setup has to carry it. Run build.cmd, which fetches Prism.")
-	parts = ["The mod speaks through Prism, version 0.18.3 (prism.dll), which is under the Mozilla Public License 2.0. Its source is at https://github.com/ethindp/prism. Prism's own notice and the licences it names follow, and after them where the recorded sounds come from."]
-	paths = [notice]
+	own = [os.path.join(checkout, name) for name in ("NOTICE.md", "LICENSE")]
+	parts = ["F.E.A.R. Access is free software under the GNU Affero General Public License, version 3 or later, with an added permission: its notice and that licence come first. The mod speaks through Prism, version 0.18.3 (prism.dll), which is under the Mozilla Public License 2.0; Prism's source is at https://github.com/ethindp/prism. Prism's own notice and the licences it names come next, and last where the recorded sounds come from."]
+	paths = own + [notice]
 	for root, folders, files in os.walk(os.path.join(prism, "LICENSES")):
 		folders.sort()
 		paths += [os.path.join(root, name) for name in sorted(files)]
 	paths.append(os.path.join(checkout, "sounds", "CREDITS.md"))
 	for path in paths:
 		with open(path, "r", encoding="utf-8", errors="replace") as source:
-			text = source.read().strip()
-		name = "Recorded sounds" if path.endswith("CREDITS.md") else "Prism: " + os.path.relpath(path, prism).replace(os.sep, "/")
+			text = source.read().strip("\n")
+		if path in own:
+			name = "F.E.A.R. Access: " + os.path.basename(path)
+		elif path.endswith("CREDITS.md"):
+			name = "Recorded sounds"
+		else:
+			name = "Prism: " + os.path.relpath(path, prism).replace(os.sep, "/")
 		parts.append(f"{'=' * 20} {name} {'=' * 20}\n\n{text}")
 	return "\n\n\n".join(parts) + "\n"
 

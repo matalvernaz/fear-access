@@ -49,3 +49,9 @@ CLAUDE.md says how the mod is built and what the rules are, and docs has the res
 ## Whose work it is
 
 A fan's work. The makers of F.E.A.R. and GOG have no part in it. The mod speaks through Prism (Mozilla Public License 2.0). Four of its sounds are made from public domain recordings; [sounds/CREDITS.md](sounds/CREDITS.md) says whose.
+
+## Licence
+
+F.E.A.R. Access is free software under the [GNU Affero General Public License](LICENSE), version 3 or later. You may use it, change it and share it. If you share it, changed or not, whoever gets it from you must be able to get its source code too, under the same terms. The game itself isn't free software, so [NOTICE.md](NOTICE.md) adds a permission to share the mod for use with it. It also says which parts of the setup have terms of their own.
+
+Changes you send in come under these same terms, the added permission included.
