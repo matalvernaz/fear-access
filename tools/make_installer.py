@@ -29,23 +29,26 @@ TABLES = "fear_access_levels"
 
 
 def licences(checkout):
-	# The licences of all that the setup carries: the mod's own, Prism's with those of the pieces of other projects inside it, and where the recorded sounds come from.
+	# The licences of all that the setup carries: the mod's own, Prism's with those of the pieces of other projects inside it, those of the compiler's runtime that is linked into the programs, and where the recorded sounds come from. The runtime's texts are the ones that come with Zig 0.13.0, but for mingw-w64's, which is that project's own text for finished programs (COPYING.MinGW-w64-runtime.txt).
 	prism = os.path.join(checkout, "third_party", "prism")
 	notice = os.path.join(prism, "NOTICE")
 	if not os.path.isfile(notice):
 		raise SystemExit(f"Prism's notice isn't at {notice}, and the setup has to carry it. Run build.cmd, which fetches Prism.")
 	own = [os.path.join(checkout, name) for name in ("NOTICE.md", "LICENSE")]
-	parts = ["F.E.A.R. Access is free software under the GNU Affero General Public License, version 3 or later, with an added permission: its notice and that licence come first. The mod speaks through Prism, version 0.18.3 (prism.dll), which is under the Mozilla Public License 2.0; Prism's source is at https://github.com/ethindp/prism. Prism's own notice and the licences it names come next, and last where the recorded sounds come from."]
+	parts = ["F.E.A.R. Access is free software under the GNU Affero General Public License, version 3 or later, with an added permission: its notice and that licence come first. The mod speaks through Prism, version 0.18.3 (prism.dll), which is under the Mozilla Public License 2.0; Prism's source is at https://github.com/ethindp/prism. Prism's own notice and the licences it names come next, then those of the small parts of the compiler's runtime (mingw-w64's, LLVM's and Zig's) that are inside the mod's programs, and last where the recorded sounds come from."]
 	paths = own + [notice]
 	for root, folders, files in os.walk(os.path.join(prism, "LICENSES")):
 		folders.sort()
 		paths += [os.path.join(root, name) for name in sorted(files)]
-	paths.append(os.path.join(checkout, "sounds", "CREDITS.md"))
+	runtime = [os.path.join(checkout, "installer", "licences", name) for name in ("mingw-w64.txt", "llvm.txt", "zig.txt")]
+	paths += runtime + [os.path.join(checkout, "sounds", "CREDITS.md")]
 	for path in paths:
 		with open(path, "r", encoding="utf-8", errors="replace") as source:
 			text = source.read().strip("\n")
 		if path in own:
 			name = "F.E.A.R. Access: " + os.path.basename(path)
+		elif path in runtime:
+			name = "The compiler's runtime: " + os.path.basename(path)
 		elif path.endswith("CREDITS.md"):
 			name = "Recorded sounds"
 		else:

@@ -22,5 +22,6 @@ They cover everything in this repository but the four recorded sounds, and every
 
 - wall.wav, opening.wav, closing.wav and blocked.wav, the recorded sounds, are in the public domain (Creative Commons 0). sounds/CREDITS.md says whose they are.
 - prism.dll is Prism, under the Mozilla Public License 2.0: https://github.com/ethindp/prism
+- The mod's programs hold small parts of the runtime of the compiler that makes them: mingw-w64's, LLVM's and Zig's, each under its own free licence. The texts are in installer/licences.
 - The tables in fear_access_levels are names and places read out of the game's own level files. The tool that reads them, tools/make_level_names.py, is under the terms above; what it read is the game's.
 - The setup program itself is made with Inno Setup, which has its own licence: https://jrsoftware.org/isinfo.php

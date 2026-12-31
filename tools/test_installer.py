@@ -177,8 +177,8 @@ def check_texts(name, setup_tree):
 	# The texts only the setup puts in: its readme, and the licences, since what is given out has to come with the licence it is given out under.
 	check("scripts\\fear_access_readme.txt" in setup_tree, f"{name}: the setup left no fear_access_readme.txt")
 	licences = setup_tree.get("scripts\\fear_access_licences.txt", b"").replace(b"\r\n", b"\n")
-	for own in ("NOTICE.md", "LICENSE"):
-		check(read(os.path.join(newest.CHECKOUT, own)).replace(b"\r\n", b"\n").strip(b"\n") in licences, f"{name}: the setup's licences don't hold the mod's own {own}")
+	for text in ("NOTICE.md", "LICENSE", "installer/licences/mingw-w64.txt", "installer/licences/llvm.txt", "installer/licences/zig.txt"):
+		check(read(os.path.join(newest.CHECKOUT, text)).replace(b"\r\n", b"\n").strip(b"\n") in licences, f"{name}: the setup's licences don't hold all of {text}")
 
 
 def compare_installs(by_script, by_setup, build, name):
