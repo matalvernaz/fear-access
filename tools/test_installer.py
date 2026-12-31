@@ -6,7 +6,7 @@
 #
 # What it can't show: how GOG's real setup behaves when it is run unseen (that needs a computer without the game), how the wizard's pages read with a screen reader, and anything about the game itself. A person has to run the wizard for the second, and the game for the third.
 #
-# The stand-in folders get the real game's two small text files (Default.archcfg and dxwrapper.ini, as GOG shipped them if the .orig copies are there) and a copy of its scripts folder; FEAR.exe and dxwrapper.dll are made-up files of a few bytes, since the setup only looks for them. The real game folder is only read, and the tool checks at the end that nothing in it changed.
+# The stand-in folders get the real game's two small text files (Default.archcfg and dxwrapper.ini, as GOG shipped them if the .orig copies are there) and a copy of its scripts folder, but never the uninstaller in it; FEAR.exe and dxwrapper.dll are made-up files of a few bytes, since the setup only looks for them. The real game folder is only read, and the tool checks at the end that nothing in it changed.
 #
 # Usage: python -I tools/test_installer.py <setup exe> <build folder> <game folder> [work folder] [--gog-setup <GOG's setup exe>] [--part together|alone] [--report <file>]
 # --part splits the tests, so that a release can test two setups at the same time. "alone" is the few tests that run a program named FEAR.exe: every setup looks for one anywhere on the computer before it changes anything, so nothing else that runs a setup may run beside them. "together" is all the others; they don't mind another setup's tests beside them, as long as that setup has another identity in Windows' list of apps. Without --part everything is run.
@@ -35,6 +35,9 @@ TREE_LINE = b"scripts\\fear_access_game"
 PLUGIN_FILES = ["fear_access.asi", "fear_access_speech.exe", "prism.dll"]
 # The builds' symbols, which went into the game until 0.0.23. An install takes them out.
 OLD_SYMBOLS = ["fear_access.pdb", "fear_access_speech.pdb"]
+# All that is the mod's own in a game's scripts folder, and goes with an uninstall.
+OWN_FILES = ["scripts\\" + name for name in PLUGIN_FILES + ["fear_access_readme.txt", "fear_access_licences.txt"]]
+OWN_FOLDERS = tuple(f"scripts\\{name}\\" for name in ("fear_access_game", "fear_access_levels", "fear_access_previous", "fear_access_uninstall"))
 REAL_ID = "{A9C49053-DF71-4F60-AD44-FF7BF3D2F740}_is1"
 TEST_ID = "{7C0E9242-5A30-4DEF-BDAD-8F9E4430C97F}_is1"
 UNINSTALL_KEYS = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\"
@@ -51,6 +54,8 @@ failures = []
 
 # Set once the tool has seen that no install is registered under the setup's identity, so anything registered after that is the test's own.
 own_app_id = None
+# The folder of the installed game, which no test may change.
+real_game = None
 
 
 def check(passed, what):
@@ -123,6 +128,11 @@ def uninstall(folder):
 	uninstaller = os.path.join(folder, "scripts", "fear_access_uninstall", "unins000.exe")
 	if not os.path.isfile(uninstaller):
 		return "no uninstaller"
+	# An uninstaller goes by the paths in its log, not by where it is: a copy of the real install's, run in a stand-in, takes the mod out of the real game. It once did.
+	log = read(os.path.splitext(uninstaller)[0] + ".dat").lower()
+	own, real = ((place + "\\scripts\\").encode("utf-16-le").lower() for place in (folder, real_game))
+	if own not in log or real in log:
+		return "nothing, since it wasn't run: its log names files outside the stand-in"
 	code = run([uninstaller] + SILENT)
 
 	# The uninstaller finishes from a copy of itself in the temporary folder; its own folder goes a moment later.
@@ -217,7 +227,7 @@ def scenario(name, work, tools, setup, build, app_id, archive, settings, scripts
 	by_setup = os.path.join(work, name, "by_setup")
 	make_stand_in(pristine, archive, settings)
 	if scripts_from:
-		shutil.copytree(scripts_from, os.path.join(pristine, "scripts"))
+		shutil.copytree(scripts_from, os.path.join(pristine, "scripts"), ignore=shutil.ignore_patterns("fear_access_uninstall"))
 	for path, data in (keep_copies or {}).items():
 		write(os.path.join(pristine, path), data)
 	shutil.copytree(pristine, by_script)
@@ -243,7 +253,7 @@ def scenario(name, work, tools, setup, build, app_id, archive, settings, scripts
 	check(code == 0, f"{name}: the uninstaller ended with {code}")
 	check(registered(app_id) is None, f"{name}: Windows' list of apps still shows the install after the uninstall")
 	after = tree(by_setup)
-	leftovers = sorted(path for path in after if path.startswith("scripts\\fear_access_game\\") or path.startswith("scripts\\fear_access_levels\\") or path.startswith("scripts\\fear_access_previous\\") or path.startswith("scripts\\fear_access_uninstall\\") or path in ["scripts\\" + plugin_file for plugin_file in PLUGIN_FILES] or path in ("scripts\\fear_access_readme.txt", "scripts\\fear_access_licences.txt"))
+	leftovers = sorted(path for path in after if path.startswith(OWN_FOLDERS) or path in OWN_FILES)
 	check(not leftovers, f"{name}: the uninstall left {', '.join(leftovers[:6])}")
 	check(after.get("default.archcfg") == expect_archive, f"{name}: Default.archcfg after the uninstall isn't what it should be")
 	check(("default.archcfg.orig" in after) == expect_copy, f"{name}: Default.archcfg.orig is {'there' if 'default.archcfg.orig' in after else 'gone'} after the uninstall")
@@ -251,7 +261,7 @@ def scenario(name, work, tools, setup, build, app_id, archive, settings, scripts
 	check(after.get("fear.exe") == before["fear.exe"] and after.get("dxwrapper.dll") == before["dxwrapper.dll"], f"{name}: the game's own files changed")
 
 	# What the player made stays: every file that was in scripts before and isn't the mod's own.
-	kept = [path for path in before if path.startswith("scripts\\") and path not in leftovers and not path.startswith("scripts\\fear_access_game\\") and not path.startswith("scripts\\fear_access_levels\\") and not path.startswith("scripts\\fear_access_previous\\") and path not in ["scripts\\" + plugin_file for plugin_file in PLUGIN_FILES + OLD_SYMBOLS]]
+	kept = [path for path in before if path.startswith("scripts\\") and not path.startswith(OWN_FOLDERS) and path not in OWN_FILES + ["scripts\\" + symbols for symbols in OLD_SYMBOLS]]
 	for path in kept:
 		check(after.get(path) == before[path], f"{name}: the uninstall changed or removed {path}")
 	if not kept:
@@ -908,8 +918,8 @@ def main(arguments):
 	if not os.path.isfile(os.path.join(game, "FEAR.exe")):
 		raise SystemExit(f"There's no FEAR.exe in {game}.")
 	os.makedirs(work)
-	global own_app_id
-	own_app_id = app_id
+	global own_app_id, real_game
+	own_app_id, real_game = app_id, game
 	if app_id == REAL_ID:
 		SILENT.append("/NOUPDATE")
 	print(f"Testing {os.path.basename(setup)} in {work}.")
