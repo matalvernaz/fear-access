@@ -173,6 +173,14 @@ def make_stand_in(folder, archive, settings):
 	write(os.path.join(folder, "dxwrapper.ini"), settings)
 
 
+def check_texts(name, setup_tree):
+	# The texts only the setup puts in: its readme, and the licences, since what is given out has to come with the licence it is given out under.
+	check("scripts\\fear_access_readme.txt" in setup_tree, f"{name}: the setup left no fear_access_readme.txt")
+	licences = setup_tree.get("scripts\\fear_access_licences.txt", b"").replace(b"\r\n", b"\n")
+	for own in ("NOTICE.md", "LICENSE"):
+		check(read(os.path.join(newest.CHECKOUT, own)).replace(b"\r\n", b"\n").strip(b"\n") in licences, f"{name}: the setup's licences don't hold the mod's own {own}")
+
+
 def compare_installs(by_script, by_setup, build, name):
 	# The named set: plugin files, cues, tables, the two text files and their kept copies.
 	script_tree = tree(by_script)
@@ -195,12 +203,7 @@ def compare_installs(by_script, by_setup, build, name):
 		check(setup_tree.get(cues + os.path.basename(path).lower()) == read(path), f"{name}: the setup's cue {os.path.basename(path)} isn't the build's")
 	for path in build_tables:
 		check(setup_tree.get(tables + os.path.basename(path).lower()) == read(path), f"{name}: the setup's table {os.path.basename(path)} isn't the build's")
-	for text_file in ("fear_access_readme.txt", "fear_access_licences.txt"):
-		check("scripts\\" + text_file in setup_tree, f"{name}: the setup left no {text_file}")
-	# What is given out has to come with the licence it is given out under.
-	licences = setup_tree.get("scripts\\fear_access_licences.txt", b"").replace(b"\r\n", b"\n")
-	for own in ("NOTICE.md", "LICENSE"):
-		check(read(os.path.join(newest.CHECKOUT, own)).replace(b"\r\n", b"\n").strip(b"\n") in licences, f"{name}: the setup's licences don't hold the mod's own {own}")
+	check_texts(name, setup_tree)
 	for symbols in OLD_SYMBOLS:
 		check("scripts\\" + symbols not in script_tree and "scripts\\" + symbols not in setup_tree, f"{name}: an older build's {symbols} is still there after the install")
 	return same, len(build_cues), len(build_tables)
